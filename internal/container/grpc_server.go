@@ -31,16 +31,6 @@ func (a *Application) RegisterGRPCServer(address string, opts ...grpc.ServerOpti
 	return server
 }
 
-func (a *Application) GRPCServer() option.Option[*grpc.Server] {
-	if a.grpcServer.IsSome() {
-		return option.Some(
-			a.grpcServer.Unwrap().server,
-		)
-	}
-
-	return option.None[*grpc.Server]()
-}
-
 // ----------------------------------------------------------------------------
 
 func (a *Application) runGRPCServer(ctx context.Context) error {

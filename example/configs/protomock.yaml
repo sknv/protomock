@@ -10,3 +10,6 @@ grpcserver:
   enabled: true
   port: 8010
   mocksdir: './mocks/grpc'
+
+debugserver:
+  port: 8020

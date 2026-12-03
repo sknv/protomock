@@ -8,7 +8,13 @@ import (
 	"github.com/sknv/protomock/pkg/config"
 )
 
-const _defaultConfigFilePath = "./configs/protomock.yaml"
+const (
+	_defaultConfigFilePath = "./configs/protomock.yaml"
+
+	_defaultHTTPServerPort  = 8000
+	_defaultGRPCServerPort  = 8010
+	_defaultDebugServerPort = 8020
+)
 
 func FilePathFlag() *string {
 	return flag.String("c", _defaultConfigFilePath, "configuration file path")
@@ -32,10 +38,29 @@ type GRPCServerConfig struct {
 	MocksDir string `yaml:"mocksdir" envconfig:"GRPC_SERVER_MOCKSDIR"`
 }
 
+type DebugServerConfig struct {
+	Port int `yaml:"port" envconfig:"DEBUG_SERVER_PORT"`
+}
+
 type Config struct {
-	Log        LogConfig        `yaml:"log"`
-	HTTPServer HTTPServerConfig `yaml:"httpserver"`
-	GRPCServer GRPCServerConfig `yaml:"grpcserver"`
+	Log         LogConfig         `yaml:"log"`
+	HTTPServer  HTTPServerConfig  `yaml:"httpserver"`
+	GRPCServer  GRPCServerConfig  `yaml:"grpcserver"`
+	DebugServer DebugServerConfig `yaml:"debugserver"`
+}
+
+func (c *Config) setDefaults() {
+	if c.HTTPServer.Port == 0 {
+		c.HTTPServer.Port = _defaultHTTPServerPort
+	}
+
+	if c.GRPCServer.Port == 0 {
+		c.GRPCServer.Port = _defaultGRPCServerPort
+	}
+
+	if c.DebugServer.Port == 0 {
+		c.DebugServer.Port = _defaultDebugServerPort
+	}
 }
 
 func Parse(filePath string) (*Config, error) {
@@ -44,6 +69,8 @@ func Parse(filePath string) (*Config, error) {
 	if err := config.Parse(filePath, &cfg); err != nil {
 		return nil, fmt.Errorf("parse config: %w", err)
 	}
+
+	cfg.setDefaults()
 
 	return &cfg, nil
 }

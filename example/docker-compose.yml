@@ -4,6 +4,7 @@ services:
     ports:
       - "8000:8000" # HTTP port
       - "8010:8010" # gRPC port
+      - "8020:8020" # Debug port
     volumes:
       - ./configs:/app/configs
       - ./mocks:/app/mocks
