@@ -14,6 +14,7 @@ import (
 
 	"github.com/sknv/protomock/internal/config"
 	"github.com/sknv/protomock/internal/container"
+	transportDebug "github.com/sknv/protomock/internal/transport/debug"
 	transportGRPC "github.com/sknv/protomock/internal/transport/grpc"
 	transportHTTP "github.com/sknv/protomock/internal/transport/http"
 	ctxloggermw "github.com/sknv/protomock/pkg/grpc/middleware/ctxlogger"
@@ -85,6 +86,9 @@ func buildApp(ctx context.Context, cfg *config.Config) (*container.Application, 
 		}
 	}
 
+	// Debug server.
+	buildDebugServer(app, cfg)
+
 	return app, nil
 }
 
@@ -134,6 +138,13 @@ func buildGRPServer(ctx context.Context, app *container.Application, cfg *config
 	handlers.Route(server)
 
 	return nil
+}
+
+func buildDebugServer(app *container.Application, cfg *config.Config) {
+	mux := app.RegisterDebugServer(fmt.Sprintf(":%d", cfg.DebugServer.Port))
+
+	handlers := transportDebug.NewHandlers()
+	handlers.Route(mux)
 }
 
 // stopApp tries to stop the app gracefully.

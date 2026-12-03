@@ -41,7 +41,7 @@ Do not run from `example/`: gRPC proto compilation hardcodes the import path `./
 
 ## Behavior and gotchas
 
-- The config file is always opened (default `./configs/protomock.yaml`, overridden by `-c`), then env vars override YAML. Env names: `LOG_LEVEL`, `HTTP_SERVER_ENABLED`, `HTTP_SERVER_PORT`, `HTTP_SERVER_MOCKSDIR`, and the matching `GRPC_SERVER_*` set.
+- The config file is always opened (default `./configs/protomock.yaml`, overridden by `-c`), then env vars override YAML. Env names: `LOG_LEVEL`, `HTTP_SERVER_ENABLED`, `HTTP_SERVER_PORT`, `HTTP_SERVER_MOCKSDIR`, and the matching `GRPC_SERVER_*` set plus `DEBUG_SERVER_PORT`. Ports default to `8000` (HTTP), `8010` (gRPC), `8020` (debug).
 - Mocks are loaded only at startup. Restart after editing `.js` or `.proto` files; there is no hot reload.
 - HTTP mocks: `<mocksdir>/<path>/<METHOD>.js`; a `__name` directory becomes the route param `:name`. Response is `{status, body}`, where `body` is any JSON value.
 - gRPC mocks: `<mocksdir>/<proto package path>/<Service>/<Method>.js`; matching uses the proto's declared package/service/method. Only unary RPCs are supported; streaming is not implemented.

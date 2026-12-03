@@ -30,6 +30,7 @@ go.work.sum
 # IDE
 .idea/
 .vscode/
+.openidea/
 
 # Temp directories
 tmp/

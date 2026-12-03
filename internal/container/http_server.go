@@ -31,16 +31,6 @@ func (a *Application) RegisterHTTPServer(address string, opts ...bunrouter.Optio
 	return router
 }
 
-func (a *Application) HTTPRouter() option.Option[*bunrouter.Router] {
-	if a.httpServer.IsSome() {
-		return option.Some(
-			a.httpServer.Unwrap().router,
-		)
-	}
-
-	return option.None[*bunrouter.Router]()
-}
-
 // ----------------------------------------------------------------------------
 
 const _readHeaderTimeout = time.Second * 10

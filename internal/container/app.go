@@ -12,18 +12,20 @@ import (
 )
 
 type Application struct {
-	closers    *closer.Closers
-	logger     option.Option[*slog.Logger]
-	httpServer option.Option[*httpServer]
-	grpcServer option.Option[*grpcServer]
+	closers     *closer.Closers
+	logger      option.Option[*slog.Logger]
+	httpServer  option.Option[*httpServer]
+	grpcServer  option.Option[*grpcServer]
+	debugServer option.Option[*debugServer]
 }
 
 func NewApplication() *Application {
 	return &Application{
-		closers:    closer.New(),
-		logger:     option.None[*slog.Logger](),
-		httpServer: option.None[*httpServer](),
-		grpcServer: option.None[*grpcServer](),
+		closers:     closer.New(),
+		logger:      option.None[*slog.Logger](),
+		httpServer:  option.None[*httpServer](),
+		grpcServer:  option.None[*grpcServer](),
+		debugServer: option.None[*debugServer](),
 	}
 }
 
@@ -33,6 +35,7 @@ func (a *Application) Run(ctx context.Context) error {
 
 	if err := runParallel(ctx,
 		a.runHTTPServer,
+		a.runDebugServer,
 		a.runGRPCServer,
 	); err != nil {
 		return fmt.Errorf("run components in parallel: %w", err)

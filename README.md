@@ -19,6 +19,16 @@ Take a look at `example` folder with a sample config and mocks.
 
 The only required configuration is a `.yaml` file with self-explanatory sections. You can provide a path to a configuration file via `-c` flag or omit one and use the default path `./configs/protomock.yaml`.
 
+Any value can be overridden with environment variables: `LOG_LEVEL`, `HTTP_SERVER_ENABLED`, `HTTP_SERVER_PORT`, `HTTP_SERVER_MOCKSDIR`, `GRPC_SERVER_ENABLED`, `GRPC_SERVER_PORT`, `GRPC_SERVER_MOCKSDIR`, and `DEBUG_SERVER_PORT`. Ports default to `8000` (HTTP), `8010` (gRPC), and `8020` (debug).
+
+## Debug server
+
+The debug server always runs on its own port (default `8020`) and serves:
+
+- `GET /live` — liveness probe, returns `200` while the process is alive
+- `GET /ready` — readiness probe, always returns `200` (responses have no body, only HTTP status codes)
+- `GET /metrics` — Prometheus metrics (Go runtime and process metrics)
+
 ## Mock definition
 
 protomock follows the "convention over configuration" approach to define mocks. That means you only have to place your mock files in specific folders and protomock will do the rest.
